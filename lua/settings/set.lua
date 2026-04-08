@@ -54,7 +54,7 @@ vim.opt.isfname:append '@-@'
 vim.opt.updatetime = 50
 vim.opt.colorcolumn = '120'
 vim.opt.spell = true
-vim.o.autoread = true
+vim.opt.autoread = true
 
 -- vim.g.clipboard = {
 --   name = 'WslClipboard',

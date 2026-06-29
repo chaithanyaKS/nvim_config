@@ -14,7 +14,7 @@ return {
   },
   cmd = "Neogit",
   keys = {
-    { "<leader>gg", "<cmd>Neogit<cr>", desc = "Show Neogit UI" }
+    { "<leader>gs", "<cmd>Neogit<cr>", desc = "Show Neogit UI" }
   },
   config = function()
     local neogit = require("neogit")

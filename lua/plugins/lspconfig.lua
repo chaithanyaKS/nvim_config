@@ -2,12 +2,11 @@ return {
   'neovim/nvim-lspconfig',
   event = 'VeryLazy',
   dependencies = {
-    { 'williamboman/mason.nvim', config = true }, -- NOTE: Must be loaded before dependents
+    { 'williamboman/mason.nvim',           config = true }, -- NOTE: Must be loaded before dependents
     { 'williamboman/mason-lspconfig.nvim', version = '*' },
     'WhoIsSethDaniel/mason-tool-installer.nvim',
 
     { 'j-hui/fidget.nvim', opts = {} },
-    { 'folke/neodev.nvim', opts = {} },
   },
   config = function()
     vim.api.nvim_create_autocmd('LspAttach', {

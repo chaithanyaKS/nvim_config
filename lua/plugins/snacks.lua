@@ -11,10 +11,10 @@ return {
     explorer = { enabled = true, replace_netrw = true },
     indent = { enabled = true },
     input = { enabled = true },
-    -- notifier = {
-    --   enabled = true,
-    --   timeout = 3000,
-    -- },
+    notifier = {
+      enabled = true,
+      timeout = 3000,
+    },
     picker = { enabled = true, sources = { explorer = { layout = { layout = { position = 'right' } } } }, matcher = { frecency = true } },
     quickfile = { enabled = true },
     scope = { enabled = true },
@@ -146,13 +146,13 @@ return {
       end,
       desc = 'Git Log Line',
     },
-    {
-      '<leader>gs',
-      function()
-        Snacks.picker.git_status()
-      end,
-      desc = 'Git Status',
-    },
+    -- {
+    --   '<leader>gs',
+    --   function()
+    --     Snacks.picker.git_status()
+    --   end,
+    --   desc = 'Git Status',
+    -- },
     {
       '<leader>gS',
       function()

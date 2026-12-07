@@ -84,3 +84,4 @@ vim.diagnostic.config {
   -- such as 'signs', 'underline', 'float', 'severity_sort', etc.
 }
 vim.opt.winborder = 'single'
+require('vim._core.ui2').enable { enabled = true }

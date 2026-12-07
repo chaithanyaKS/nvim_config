@@ -1,8 +1,8 @@
 return {
   'neovim/nvim-lspconfig',
-  event = 'VeryLazy',
+  event = { 'BufReadPre', 'BufNewFile' },
   dependencies = {
-    { 'williamboman/mason.nvim',           config = true }, -- NOTE: Must be loaded before dependents
+    { 'williamboman/mason.nvim', config = true }, -- NOTE: Must be loaded before dependents
     { 'williamboman/mason-lspconfig.nvim', version = '*' },
     'WhoIsSethDaniel/mason-tool-installer.nvim',
 
@@ -60,8 +60,26 @@ return {
     local blink_capabilities = require('blink-cmp').get_lsp_capabilities()
 
     capabilities = vim.tbl_deep_extend('force', capabilities, blink_capabilities)
+    capabilities.workspace.didChangeWatchedFiles.dynamicRegistration = true
 
     local servers = {
+      jdtls = {
+        -- JDTLS 1.63's Eclipse bundles require Java 25+, independently of the project JDK.
+        -- Set JDTLS_JAVA_HOME to override the installed IntelliJ-managed runtime.
+        cmd_env = {
+          JAVA_HOME = vim.env.JDTLS_JAVA_HOME or vim.fn.expand '~/.jdks/openjdk-27.0.1.0.3',
+        },
+        settings = {
+          java = {
+            configuration = {
+              runtimes = {
+                -- Preserve the existing project JDK instead of inheriting JDTLS's newer JVM.
+                { name = 'JavaSE-21', path = '/usr/lib/jvm/java-21-openjdk-amd64', default = true },
+              },
+            },
+          },
+        },
+      },
       lua_ls = {
         settings = {
           Lua = {
@@ -91,6 +109,11 @@ return {
       },
     }
 
+    vim.lsp.config('*', { capabilities = capabilities })
+    for server_name, server in pairs(servers) do
+      vim.lsp.config(server_name, server)
+    end
+
     require('mason').setup()
     local ensure_installed = vim.tbl_keys(servers or {})
     vim.list_extend(ensure_installed, {
@@ -98,30 +121,11 @@ return {
       'gopls',
       'goimports',
       'basedpyright',
-      'harper-ls',
       'ruff',
     })
     require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
-    require('mason-lspconfig').setup {
-      ensure_installed = {},
-      automatic_installation = false,
-      handlers = {
-        function(server_name)
-          if server_name == 'jdtls' then
-            require('lspconfig').jdtls.setup {
-              cmd = { 'echo', 'disabled' },
-              on_attach = function()
-                return
-              end,
-            }
-          else
-            local server = servers[server_name] or {}
-            server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-            require('lspconfig')[server_name].setup(server)
-          end
-        end,
-      },
-    }
+    -- Mason-lspconfig enables installed servers; jdtls retains the workspace-aware command and launch JDK.
+    require('mason-lspconfig').setup()
   end,
 }

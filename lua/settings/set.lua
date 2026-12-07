@@ -84,5 +84,3 @@ vim.diagnostic.config {
   -- such as 'signs', 'underline', 'float', 'severity_sort', etc.
 }
 vim.opt.winborder = 'single'
-
-vim.lsp.codelens.enable(true)

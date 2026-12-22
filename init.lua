@@ -1,6 +1,7 @@
 require 'settings.set'
 require 'settings.remap'
 require 'settings.autocmds'
+require 'settings.cmd'
 
 local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
 if not vim.loop.fs_stat(lazypath) then

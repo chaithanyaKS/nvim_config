@@ -68,6 +68,15 @@ return {
         -- Set JDTLS_JAVA_HOME to override the installed IntelliJ-managed runtime.
         cmd_env = {
           JAVA_HOME = vim.env.JDTLS_JAVA_HOME or vim.fn.expand '~/.jdks/openjdk-27.0.1.0.3',
+          JDTLS_JVM_ARGS = table.concat({
+            '-Xms1g',
+            '-Xmx4g',
+            '-XX:+UseG1GC',
+            '-XX:MaxGCPauseMillis=100',
+            '-XX:+UseStringDeduplication',
+            '-XX:+TieredCompilation',
+            '-Dsun.zip.disableMemoryMapping=true',
+          }, ' '),
         },
         settings = {
           java = {

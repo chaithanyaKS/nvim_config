@@ -9,8 +9,6 @@ local function list_lsp_active_clients()
   local active_clients = {}
   local largest_lsp_name_width = #clients[1].name
 
-  print(largest_lsp_name_width)
-
   for _, client in ipairs(clients) do
     local name = client.name
     if not vim.tbl_contains(active_clients, name) then
@@ -24,7 +22,7 @@ local function list_lsp_active_clients()
   local window_title = 'Active LSP Clients'
 
   local width = math.max(largest_lsp_name_width, #window_title) + 2
-  local height = #clients - 1
+  local height = math.max(#clients - 1, 1)
 
   local buf = vim.api.nvim_create_buf(false, true)
   vim.api.nvim_buf_set_lines(buf, 0, -1, false, active_clients)
